@@ -151,6 +151,8 @@ flowchart TB
 | 模块目录 | 独立子仓库 | 核心卖点与说明 | 协议 |
 | :--- | :--- | :--- | :---: |
 | `luci-app-rtl9617c-iptv-v2` | [crysister/luci-app-rtl9617c-iptv-v2](https://github.com/crysister/luci-app-rtl9617c-iptv-v2)（[配置教程](https://github.com/crysister/luci-app-rtl9617c-iptv-v2/blob/main/docs/SETUP_GUIDE.md)） | 融合 L2/L3 硬件组播路由（`omcproxy` + L3FE MCE）+ 电信/联通 DHCP Option 60/61/121 认证隔离、全量内置 HTTP/TCP 单播代理引擎（零依赖 C11 `rtl9617c-iptv-msd` + `rtp2httpd` + `msd_lite` + `udpxy`），以及 Taroko PE0/PE1 **0% ARM CPU 硬件 1-to-N M2U 卸载**（`rtl9617c-iptv-m2u-joiner`） | GPL-2.0-or-later |
+| `net/rtp2httpd` | 内置打包（上游：[stackia/rtp2httpd](https://github.com/stackia/rtp2httpd)） | 面向原版 OpenWrt（`feeds/packages` 未收录）内置的 RTP/UDP/RTSP 转单播 HTTP 代理及 Web 播放器；在 ImmortalWrt 上自动由 `feeds/packages` 优先提供，零冲突 | GPL-2.0-or-later |
+| `net/msd_lite` | 内置打包（上游：[rozhuk-im/msd_lite](https://github.com/rozhuk-im/msd_lite)） | 面向原版 OpenWrt（`feeds/packages` 未收录）内置的极简轻量 IPTV HTTP 单播代理；在 ImmortalWrt 上自动由 `feeds/packages` 优先提供，零冲突 | BSD-2-Clause |
 
 ### 🔀 多宽带业务总控、端口/VLAN 绑定与硬件加速分流
 | 模块目录 | 独立子仓库 | 核心卖点与说明 | 协议 |
@@ -235,4 +237,5 @@ src-git rtl9617c https://github.com/crysister/rtl9617c-packages.git
 
 - 本聚合软件源及所有 `crysister/rtl9617c-*`、`crysister/luci-app-rtl9617c-*` 原创模块均采用 **GNU General Public License v2.0（GPL-2.0）** 开源授权，详见 [LICENSE](LICENSE)。
 - 聚合引用的第三方与上游衍生 FTTR 模块保留其原有开源协议：[`LazuliKao/openwrt-fttr`](https://github.com/LazuliKao/openwrt-fttr)（Rust 用户态 `Apache-2.0` / 内核驱动 `GPL-2.0-only`）与 [`luci-app-rtl9617c-fttr`](https://github.com/crysister/luci-app-rtl9617c-fttr)（基于 `LazuliKao/luci-app-fttr`，遵循 `Apache-2.0`）。
+- 为兼容原版 OpenWrt 所内置的上游单播代理打包（同步自 [`immortalwrt/packages`](https://github.com/immortalwrt/packages)）保留各自开源协议：[`stackia/rtp2httpd`](https://github.com/stackia/rtp2httpd)（`GPL-2.0-or-later`）与 [`rozhuk-im/msd_lite`](https://github.com/rozhuk-im/msd_lite)（`BSD-2-Clause`）。
 - 致谢 [lyq1996/rtl9617c-openwrt](https://github.com/lyq1996/rtl9617c-openwrt)、[LazuliKao/openwrt-fttr](https://github.com/LazuliKao/openwrt-fttr)、[georgica/libv90modem](https://github.com/georgica/libv90modem) 以及 OpenWrt / ImmortalWrt 开源社区。

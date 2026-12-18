@@ -151,6 +151,8 @@ All modules are maintained in dedicated standalone repositories linked here as G
 | Submodule | Standalone Repository | Key Selling Points | License |
 | :--- | :--- | :--- | :---: |
 | `luci-app-rtl9617c-iptv-v2` | [crysister/luci-app-rtl9617c-iptv-v2](https://github.com/crysister/luci-app-rtl9617c-iptv-v2/blob/main/README_EN.md) ([Guide](https://github.com/crysister/luci-app-rtl9617c-iptv-v2/blob/main/docs/SETUP_GUIDE.md)) | Unifies L2/L3 hardware multicast (`omcproxy` + L3FE MCE) with Telecom/Unicom DHCP Option 60/61/121 auth & isolated routing, bundles all HTTP/TCP unicast proxy engines (`rtl9617c-iptv-msd` + `rtp2httpd` + `msd_lite` + `udpxy`), and Taroko PE0/PE1 **0% ARM CPU 1-to-N M2U hardware offload** (`rtl9617c-iptv-m2u-joiner`) | GPL-2.0-or-later |
+| `net/rtp2httpd` | Bundled package (upstream: [stackia/rtp2httpd](https://github.com/stackia/rtp2httpd)) | Bundled RTP/UDP/RTSP-to-HTTP unicast proxy and web player for upstream OpenWrt (where `feeds/packages` does not carry it); on ImmortalWrt, `feeds/packages` takes precedence automatically with zero conflict | GPL-2.0-or-later |
+| `net/msd_lite` | Bundled package (upstream: [rozhuk-im/msd_lite](https://github.com/rozhuk-im/msd_lite)) | Bundled lightweight IPTV HTTP unicast proxy for upstream OpenWrt (where `feeds/packages` does not carry it); on ImmortalWrt, `feeds/packages` takes precedence automatically with zero conflict | BSD-2-Clause |
 
 ### 🔀 Unified Multi-WAN, Port/VLAN Binding & Policy Steering
 | Submodule | Standalone Repository | Key Selling Points | License |
@@ -235,4 +237,5 @@ Overview SoC temperature (`luci-app-rtl9617c-status-temp`) and other lightweight
 
 - This package feed and all original `crysister/rtl9617c-*` and `crysister/luci-app-rtl9617c-*` modules are licensed under the **GNU General Public License v2.0 (GPL-2.0)** — see [LICENSE](LICENSE).
 - Aggregated third-party and upstream-derived FTTR modules retain their original licenses: [`LazuliKao/openwrt-fttr`](https://github.com/LazuliKao/openwrt-fttr) (Rust userspace `Apache-2.0` / kernel driver `GPL-2.0-only`) and [`luci-app-rtl9617c-fttr`](https://github.com/crysister/luci-app-rtl9617c-fttr) (derived from `LazuliKao/luci-app-fttr`, `Apache-2.0`).
+- Bundled upstream unicast proxy recipes for OpenWrt compatibility (synced from [`immortalwrt/packages`](https://github.com/immortalwrt/packages)) retain their original licenses: [`stackia/rtp2httpd`](https://github.com/stackia/rtp2httpd) (`GPL-2.0-or-later`) and [`rozhuk-im/msd_lite`](https://github.com/rozhuk-im/msd_lite) (`BSD-2-Clause`).
 - Special thanks to [lyq1996/rtl9617c-openwrt](https://github.com/lyq1996/rtl9617c-openwrt), [LazuliKao/openwrt-fttr](https://github.com/LazuliKao/openwrt-fttr), [georgica/libv90modem](https://github.com/georgica/libv90modem), and the OpenWrt / ImmortalWrt open-source communities.
